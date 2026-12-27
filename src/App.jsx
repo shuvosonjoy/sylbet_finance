@@ -84,7 +84,7 @@ export default function App() {
 
   return (
     <><main>
-      <header><div><h1>Sylbet Hisab</h1><small>Logged in as {me}</small></div><button onClick={logout}>Log out</button></header>
+      <header><div><h1>Sylbet Finance</h1><small>Logged in as {me}</small></div><button onClick={logout}>Log out</button></header>
       <p role="status">{msg}</p>
 
       {view === 'home' && <>
