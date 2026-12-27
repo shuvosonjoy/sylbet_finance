@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { P, T, tk, orderProfit, summarize, delta } from './logic.js';
+import { FACTORIES } from './logic.js';
 
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const blank = me => ({ date: today(), amount: '', cost: '', pack: '', trans: '', ship: '', who: me || P[0], factory: '', cust: '', prod: '', note: '' });
@@ -135,7 +136,14 @@ export default function App() {
               <div className="box">Profit on this order: {tk(orderProfit(form))}</div></>}
             {T[type][2] && <div>{T[type][2]}<div className="seg">{(type === 'courier' ? [...P, 'Steadfast'] : P).map(p =>
               <button type="button" key={p} className={form.who === p ? 'on' : ''} onClick={() => set('who', p)}>{p}</button>)}</div></div>}
-            {['dep', 'got'].includes(type) && field('factory', 'Factory name', 'text', true)}
+           {['dep', 'got'].includes(type) && (
+  <label>Factory
+    <select required value={form.factory} onChange={e => set('factory', e.target.value)}>
+      <option value="">Select a factory</option>
+      {FACTORIES.map(f => <option key={f} value={f}>{f}</option>)}
+    </select>
+  </label>
+)}
             {field('date', 'Date', 'date', true)}{field('note', 'Note (optional)')}
             {['ads', 'other', 'courier', 'pbuy', 'dep', 'sale'].includes(type) && form.who !== 'Steadfast' &&
               <label className="own"><input type="checkbox" checked={own} onChange={e => { setOwn(e.target.checked); setWarn(''); }} /> Paid from own pocket (not business money)</label>}

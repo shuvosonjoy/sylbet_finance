@@ -10,7 +10,8 @@ export const T = {
   open: ['🏦', 'Money already held', 'Who has it?'] };
 export const tk = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('en-IN') + ' Tk';
 export const orderProfit = r => (+r.amount || 0) - (+r.cost || 0) - (+r.pack || 0) - (+r.trans || 0) - (+r.ship || 0);
-
+// Add or edit your factory names here
+export const FACTORIES = ['DADA', 'DELU', 'NAHID', 'FLOWER CHAIR SUMON'];
 export function summarize(rows, month) {
   const hold = { Sonjoy: 0, Ashraful: 0 }, owe = { Sonjoy: 0, Ashraful: 0 }, fac = {};
   let due = 0, stock = 0, sales = 0, costs = 0;
