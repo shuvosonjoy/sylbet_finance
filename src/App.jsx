@@ -41,7 +41,7 @@ export default function App() {
   useEffect(() => { if (token) run(load); }, [token]);
 
   if (!token) return (
-    <main className="login"><h1>Sylbet Hisab</h1><small>Money and profit for Sonjoy and Ashraful</small>
+    <main className="login"><h1>Sylbet Finance</h1><small>Money and profit for Sonjoy and Ashraful</small>
       <form onSubmit={e => { e.preventDefault(); run(async () => {
         const d = await api('/login', 'POST', login); localStorage.setItem('token', d.token); setToken(d.token); }); }}>
         <select value={login.name} onChange={e => setLogin({ ...login, name: e.target.value })}>{P.map(p => <option key={p}>{p}</option>)}</select>
